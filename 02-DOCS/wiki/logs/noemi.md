@@ -24,8 +24,17 @@
 - No todo lo que marca el detector es un error. Antes de corregir hay que contrastarlo con `DESIGN.md`.
 - Con un componente compartido, el alcance se decide antes de editar.
 - El harness sincroniza la wiki solo: lo que se escribe en `02-DOCS/wiki/` se sube a `rsc/knowledge` sin pedir confirmación. Conviene saberlo antes de crear documentos ahí.
-- Lo que más me costó: _(completar)_
-- Lo que haría diferente: _(completar)_
+- **Lo que más me costó:**
+  - **Entender de dónde venían los cambios.** Hice `git pull` como pedía el mensaje del equipo y no apareció `TASKS.md`. Mi repo local apuntaba a mi fork (`origin`), y la actualización estaba en el repo del equipo (`upstream`). Hasta entender esa diferencia, parecía que no había nada nuevo.
+  - **Saber qué se pedía exactamente.** El mensaje del equipo y `TASKS.md` daban formatos de branch distintos (`harness-demo-(tu-nombre)` y `feat/tarea-X.Y-tunombre`), y la tarea no decía qué le tocaba al equipo OMNIO. Tuve que confirmarlo antes de empezar; luego Yecid unificó el formato en `TASKS.md`.
+  - **Ver los cambios de accesibilidad.** Las primeras 4 correcciones (`alt`, `aria-hidden`, foco, contraste) mejoran la página para quien usa lector de pantalla o teclado, pero a simple vista casi no se notan. Al revisar la página pensé que no había cambiado nada.
+  - **La sincronización automática de la wiki.** En el Graph de Git vi commits `docs(auto)` subidos a mi fork sin haberlos hecho yo, y creí que se había subido todo mi trabajo. Al revisarlo vi que el harness solo sube lo que está en `02-DOCS/wiki/` a `rsc/knowledge`, y que mi código seguía solo en local.
+- **Lo que haría diferente:**
+  - Al empezar, configuraría y revisaría los remotos (`origin` y `upstream`) y haría `git pull upstream main`, para trabajar desde el principio con la versión del equipo.
+  - Leería `TASKS.md` completo, incluido el formato de entrega de los 2 PRs, y resolvería las dudas de alcance con el responsable antes de tocar código.
+  - Sacaría las capturas del "antes" **antes** de modificar nada, para tener una comparación exacta de la misma página.
+  - Elegiría desde el principio una mezcla de correcciones visibles (como el header) e invisibles (accesibilidad), para que la mejora se pueda demostrar en el PR.
+  - Leería cómo funciona la sincronización del harness (`rsc knowledge-sync`) antes de crear archivos en `02-DOCS/wiki/`, para saber qué se sube solo y cuándo.
 
 ## Screenshots
 - `/omnio` después, en escritorio: el enlace "← Dashboard" arriba y legible, y el logo alineado debajo.
